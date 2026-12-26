@@ -1,0 +1,1297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[width=156mm,height=237mm,centering,footskip=12mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164764}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={The Γ-Limit of Ginzburg–Landau Energies with Tangential Anchoring and a Growing Divergence Penalty}]{hyperref}
+\usepackage{bookmark}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ke}{k_\ep}
+\newcommand{\leps}{\ell_\ep}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\avint}{\mathop{\mkern2mu \rlap{\raisebox{.17ex}{$\scriptstyle-$}}\!\int}\nolimits}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{4pt}
+\clubpenalty=5500
+\widowpenalty=5500
+\displaywidowpenalty=5500
+\raggedbottom
+
+\title{\bfseries\Large The $\Gamma$-Limit of Ginzburg--Landau Energies\\
+  with Tangential Anchoring\\
+  and a Growing Divergence Penalty}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the strong $L^4$ $\Gamma$-limit of planar Ginzburg--Landau
+energies with tangential anchoring when the divergence penalty
+$k_\ep$ tends to infinity at most logarithmically. On a
+bounded $C^{2,1}$ domain with zero or one hole, we subtract the
+topological vortex energy and divide by $k_\ep$. The limit is half the
+squared $L^2$ norm of the divergence on weakly tangent unit fields
+satisfying the entropy chain rules. We construct a recovery family for
+every such field, with strong convergence of the divergence. The key
+identity relates the integrated determinant of two cubic entropy
+increments, divided by the squared displacement, to the boundary
+winding. In a simply connected domain a single circular vortex accounts
+for the entire determinant mass. This permits normalization away from the
+vortex without a residual divergence cost.
+\end{abstract}
+
+\section{The limit and the recovery problem}\label{sec:intro}
+
+On the unit disk the field $q(x)=x^\perp/|x|$ for $x\ne0$ is tangent to the
+boundary and has zero divergence. Its Dirichlet energy outside a disk
+of radius $\ep$ is $\pi\log(1/\ep)$. A radial cut-off of the modulus
+fills the core at bounded cost and keeps the divergence zero. On a
+round annulus the same field has finite Dirichlet energy without any
+modification. These examples suggest subtracting the energy of one
+vortex on a simply connected domain and nothing on a domain with one
+hole. The difficulty is to recover a prescribed limiting field when
+neither a vortex center nor regularity away from it is given.
+
+Let $\Omega\subset\R^2$ be a bounded connected domain with $C^{2,1}$
+boundary. Write $N\in\{0,1\}$ for the number of bounded components of
+$\R^2\setminus\Omega$, and put $d=1-N$. We use the rotation
+$Rx=x^\perp=(-x_2,x_1)$, the exterior unit normal $\nu$, and the
+oriented tangent $\tau=R\nu$. For $0<\ep<1/2$ set
+$\leps=\log(1/\ep)$ and assume
+\begin{equation}\label{eq:k}
+   \ke>0,\qquad \ke\longrightarrow\infty,\qquad
+   \ke\le C\leps \quad\text{for all sufficiently small }\ep .
+\end{equation}
+For a measurable $E\subset\Omega$ write
+\[
+ \GL_\ep(v;E)=\int_E\left(\frac12|\nabla v|^2+
+          \frac{(1-|v|^2)^2}{4\ep^2}\right)\dd x,\qquad
+ \GL_\ep(v)=\GL_\ep(v;\Omega).
+\]
+On $L^4(\Omega;\R^2)$ consider the functional
+\begin{equation}\label{eq:F}
+ F_\ep(v)=\frac{\GL_\ep(v)-d\pi\leps}{\ke}
+               +\frac12\int_\Omega|\dv v|^2\dd x
+\end{equation}
+when $v\in H^1(\Omega;\R^2)$ and $\tr v\cdot\nu=0$, and set
+$F_\ep(v)=+\infty$ otherwise. The tangential component of the trace
+is free.
+
+\subsection{The admissible fields}
+
+Write $e(\theta)=(\cos\theta,\sin\theta)$. An entropy is a smooth map
+$\Phi:\Sone\to\R^2$ such that, for a scalar function $\alpha_\Phi$,
+\begin{equation}\label{eq:mult}
+    \frac{\mathrm d}{\mathrm d\theta}\Phi(e(\theta))
+             =\alpha_\Phi(e(\theta))\,Re(\theta).
+\end{equation}
+For a smooth unit field this identity gives
+$\dv\Phi(u)=\alpha_\Phi(u)\dv u$ by the chain rule. Equivalently,
+writing $\Phi=\lambda e+\mu Re$ in the moving frame, one has
+$\mu=\lambda'$ and $\alpha_\Phi=\lambda+\lambda''$. This is the
+entropy class in \cite[Definition 1.6 and Lemma 3.5]{BM} restricted
+to the circle.
+
+Let $S$ consist of measurable $u:\Omega\to\Sone$ with
+$g=\dv u\in L^2(\Omega)$ in distributions such that
+\begin{align}
+ \int_\Omega(u\cdot\nabla\psi+g\psi)\dd x&=0
+      &&\text{for every }\psi\in C^1(\overline\Omega), \label{eq:weak}\\
+ \dv\Phi(u)&=\alpha_\Phi(u)g
+      &&\text{in }\mathcal D'(\Omega)\text{ for every entropy }\Phi .
+      \label{eq:chain}
+\end{align}
+Equation \eqref{eq:weak} prescribes just the weak normal trace. We
+impose no trace on $\Phi(u)$ and no approximation hypothesis on $u$.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:k}, the functionals \eqref{eq:F} $\Gamma$-converge in
+strong $L^4(\Omega;\R^2)$ to
+\[
+ F_0(u)=
+ \begin{cases}
+  \displaystyle\frac12\int_\Omega|\dv u|^2\dd x,&u\in S,\\[3pt]
+  +\infty,&u\notin S .
+ \end{cases}
+\]
+For each $u\in S$ there are tangent $H^1$ fields $v_\ep$, with
+$|v_\ep|\le1$, such that
+\begin{align}
+ v_\ep\to u\quad&\text{in }L^4,\qquad
+      \dv v_\ep\to\dv u\quad\text{in }L^2, \label{eq:strong}\\
+ \GL_\ep(v_\ep)&=(1-N)\pi\log(1/\ep)+O(1+\sqrt{\ke}).
+      \label{eq:mainenergy}
+\end{align}
+\end{theorem}
+
+Bronsard, Merlet, Monteil, Pegon and Stantejsky \cite[Section 1.3]{BM}
+conjectured this limit and obtained the lower inequality. Their
+compactness and structure theorems \cite[Theorems 1.8 and 1.11--1.13]{BM}
+describe limits of sequences with a suitable energy bound. The reverse
+implication requires a construction starting from \eqref{eq:weak} and
+\eqref{eq:chain} alone. In particular, using the structure of an
+attainable limit to choose the vortex center would presuppose the
+existence of an approximating sequence.
+
+For comparison, in the fixed-coefficient problem on a simply connected
+$C^{3,1}$ domain, Bronsard, Colinet, Stantejsky and van Brussel
+\cite[Theorem 1.1]{BCSvB} locate a single interior vortex for
+minimizers with a divergence penalty. Here the field to be recovered
+is prescribed throughout $\Omega$ and need not minimize $F_0$.
+
+\subsection{What obstructs normalization}
+
+In a related problem with a hard unit-length constraint, Bronsard,
+Golovaty, Lamy and Sternberg \cite[Theorem 1.6]{BGLS} obtain recovery
+under the additional hypothesis that
+\[
+ \frac1{t^2}\avint_{B_t}\int_{\Omega\cap(\Omega-h)}
+        |u(x+h)-u(x)|^4\dd x\dd h\longrightarrow0 .
+\]
+This controls the divergence error when one projects a convolution
+back to the circle. The disk vortex violates this hypothesis. Indeed,
+integrating on $B_{2|h|}$ and rescaling by $|h|$ already gives a
+positive constant times $|h|^2$ for the inner integral. The constant
+is independent of the direction of $h$.
+
+Even when $d=0$, it need not be possible to use $u$ itself. On
+$1<r=|x|<3$, take
+\[
+ u(x)=\cos f(r)\,q(x)+\sin f(r)\,\frac{x}{r},
+ \qquad f(r)=\frac\pi2+|r-2|^{1/3}\quad\text{near }2 ,
+\]
+where $f$ is smooth away from $2$ and zero near both boundary circles.
+The field belongs to $W^{1,1}$, so the entropy chain rules hold.
+Its divergence $\sin f/r+f'\cos f$ is $O(1+|r-2|^{-1/3})$ and hence
+square integrable, whereas $|\partial_r u|=|f'|$ is not. Thus
+$u\in S\setminus H^1$.
+
+We replace the vanishing condition by an exact computation. First we
+derive a signed tangential trace on each boundary component and extend
+$u$ along the exterior normals to a field $U$ on a slightly larger
+domain. For a suitable intermediate domain $D$ and each unit vector
+$l$ we prove
+\begin{equation}\label{eq:outline}
+ \lim_{t\downarrow0}\frac1{t^2}
+ \int_D Q(U(x),U(x+tl))\dd x=\frac{\pi d}{3},
+ \qquad Q(p,p')\asymp |p-p'|^4 .
+\end{equation}
+Here $Q$ is the determinant of the increments of two cubic entropies.
+Although their divergences can be nonzero, both contain the same
+scalar source $g$. An interchange of the endpoints in the interaction
+identity makes its contribution $o(t^2)$. The remaining integral
+measures boundary winding.
+
+When $d=1$, the zero of a radial mollification selects a fixed interior
+point $a$ in the limit. Rescaling about $a$ gives a signed circular
+vortex, which contributes exactly $\pi/3$ in \eqref{eq:outline}.
+Positivity then controls normalization outside $B_{Lt}(a)$ as
+$L\to\infty$. On annuli of radii comparable to $t$, the normalized
+mollifications converge after rescaling in $C^1$. We use this stronger
+convergence to insert a circular core. A small displacement of the
+boundary enforces exact tangency without any rate in the trace
+theorem. The same construction gives the localization estimates of
+Section~\ref{sec:local}.
+
+\section{The lower bound on a \texorpdfstring{$C^{2,1}$}{C(2,1)} domain}\label{sec:lower}
+
+The classical energy must be bounded below with an additive error of
+order one. A loss of $o(\leps)$ can exceed $\ke$ by an arbitrarily
+large factor. The required estimate is stated in
+\cite[Proposition 2.8]{BM}. The strong-anchoring minimum estimate of
+Alama, Bronsard and van Brussel \cite{ABvB} used there is formulated
+for a $C^{3,\alpha}$ boundary. We give the transfer to $C^{2,1}$,
+using that estimate only on the disk.
+
+\begin{lemma}\label{lem:lower}
+Let $v_\ep\in H^1(\Omega;\R^2)$ have zero normal trace and satisfy
+$\GL_\ep(v_\ep)\le C\leps$ along a sequence $\ep\to0$. Then
+\[
+        \GL_\ep(v_\ep)\ge d\pi\leps-O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $N=1$ this is nonnegativity. Assume $N=0$ and identify the
+plane with $\mathbb C$.
+
+\step{1. Pullback and rotation of the trace}
+Project $v_\ep$ onto the closed unit disk in the target and denote
+the result by $v$. This projection is $1$-Lipschitz, preserves
+tangency and decreases the potential. Only the classical energy is
+being compared. Let $f:\D\to\Omega$ be a conformal bijection.
+By the Kellogg--Warschawski theorem and the boundary nonvanishing
+of the conformal derivative \cite[Theorems 3.5--3.6]{Pom},
+$f\in C^{2,\alpha}(\overline\D)$ for $0<\alpha<1$ and
+$m=\min_{\overline\D}|f'|>0$. In particular, $f$ and its inverse
+have bounded derivatives up to the boundary. Choose a holomorphic logarithm
+\[
+     \log f'=h+i\theta,\qquad \nabla\theta=R\nabla h .
+\]
+Simple connectivity gives a global branch. Its derivative $f''/f'$
+is bounded, so $h$ and $\theta$ are Lipschitz on $\overline\D$.
+To undo the rotation of the tangent, put
+\[
+         w=e^{-i\theta}(v\circ f),\qquad \delta=\ep/m .
+\]
+The differential of $f$ acts by rotation through $\theta$ and dilation
+by $|f'|$. Thus $w$ is tangent on $\partial\D$ and $|w|\le1$.
+Conformal invariance of the Dirichlet integral, the product rule and
+$|f'|^2\ge m^2$ in the transformed potential give
+$\GL_\delta(w;\D)=O(\leps)$.
+
+\step{2. A bounded cost for the rotation}
+Define the current $j_i(w)=w_1\partial_i w_2-w_2\partial_i w_1$.
+Expanding the gradient of $e^{i\theta}w$ gives
+\begin{equation}\label{eq:pull}
+ \GL_\ep(v)\ge\GL_\delta(w;\D)+
+   \int_\D j(w)\cdot R\nabla h\dd x
+   +\frac12\int_\D |w|^2|\nabla\theta|^2\dd x .
+\end{equation}
+Cauchy--Schwarz would bound the middle term only by $O(\sqrt{\leps})$.
+Instead we use
+\begin{equation}\label{eq:current}
+ \int_\D j(w)\cdot R\nabla h\dd x
+  =\int_{\partial\D}h\,|\tr w|^2\dd s-2\int_\D h\,\det Dw\dd x .
+\end{equation}
+For smooth tangent fields this follows from Stokes' formula,
+$\partial_1j_2-\partial_2j_1=2\det Dw$, and
+$j(w)\cdot\tau=\lambda^2$ on the circle when $w=\lambda\tau$.
+For the $H^1$ identity, split off a collar with a smooth radial
+cut-off. In its normal and tangential frame the normal coefficient
+has zero trace and can be approximated in $H^1$ by functions vanishing
+near the circle. Approximate the tangential coefficient smoothly up
+to the circle and the interior part by smooth compactly supported
+fields. The resulting tangent approximants converge strongly in
+$H^1$, hence their currents and determinants converge in $L^1$ and
+their traces in $L^2$. This proves \eqref{eq:current}.
+
+The boundary term is bounded by $2\pi\|h\|_\infty$. For the other
+term we use the up-to-the-boundary Jacobian compactness theorem of
+Alama, Bronsard and Colinet \cite{ABC}
+(\href{https://arxiv.org/pdf/2305.05815\#page=2}{Theorem~0.1(1) and
+Remark~0.2}). At energy $O(\log(1/\delta))$ the Jacobians admit
+subsequences converging in the dual of Lipschitz functions on the
+\emph{closed} disk. A target rotation by $R$ interchanges the two
+trace conventions and preserves both energy and determinant. Thus
+$\int_\D h\,\det Dw\dd x$ is bounded. Indeed, a subsequence on which
+its absolute value diverged would have a further convergent
+subsequence. This bounds the cross term in \eqref{eq:pull} uniformly.
+
+\step{3. The disk minimum}
+On $\D$ the prescribed tangent line is spanned by the smooth
+degree-one datum $\tau$. For strong anchoring the degree balance and
+lower estimate of Alama, Bronsard and van Brussel \cite{ABvB}
+(\href{https://arxiv.org/pdf/2301.05361\#page=21}{Proposition~4.1}
+and \href{https://arxiv.org/pdf/2301.05361\#page=29}{(5.4)})
+give, along the subsequence extracted for minimizers,
+\[
+ \min_{\tr z\cdot\nu=0}\GL_\delta(z;\D)
+ \ge \pi\left(\sum_i|d_i|+\frac12\sum_j|D_j|\right)
+             \log(1/\delta)-C
+ \ge \pi\log(1/\delta)-C .
+\]
+Here $\sum_i d_i+\frac12\sum_j D_j=1$, with $d_i$ the interior
+degrees and $D_j$ the boundary indices. If the minimum minus
+$\pi\log(1/\delta)$ were unbounded below as $\delta\to0$, one could
+first choose a sequence on which it tended to $-\infty$ and then
+apply the extraction to its minimizers. Hence the bound holds for
+every disk competitor for small $\delta$. Combining it with
+\eqref{eq:pull}--\eqref{eq:current} and
+$\log(1/\delta)=\leps+\log m$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the lower inequality in Theorem~\ref{thm:main}]
+Suppose $v_\ep\to u$ in $L^4$. If the lower limit is less than
+$+\infty$, pass to a sequence realizing it with $F_\ep(v_\ep)\le C$.
+Then $\GL_\ep(v_\ep)\le d\pi\leps+C\ke=O(\leps)$.
+Lemma~\ref{lem:lower} bounds $\dv v_\ep$ in $L^2$. Its weak limit
+is $g=\dv u$, and integration by parts gives \eqref{eq:weak} in the
+limit. The potential bound
+$\|1-|v_\ep|^2\|_2=O(\ep\sqrt{\leps})$ gives $|u|=1$ a.e.
+
+For completeness we give the entropy argument of \cite[Section 3]{BM}.
+Extend $\Phi$ and $\alpha_\Phi$ radially constantly near $\Sone$,
+with smooth cut-offs supported in an annulus. On $\Sone$,
+$D\Phi(z)=\alpha_\Phi(z)(I-z\otimes z)$. Taking a smooth compactly
+supported $b$ equal to $-\alpha_\Phi(z)z/2$ there gives on $\R^2$
+\[
+ D\Phi(z)-\alpha_\Phi(z)I=2b(z)\otimes z+O\bigl(|1-|z|^2|\bigr).
+\]
+Taking the trace after multiplication by $Dv_\ep$ produces the term
+$b(v_\ep)\cdot\nabla(|v_\ep|^2-1)$. Integrate it by parts against
+$\psi\in C_c^\infty(\Omega)$, truncating $|v_\ep|^2$ above the
+support of $b$ if necessary. The absolute pairing of
+$\dv\Phi(v_\ep)-\alpha_\Phi(v_\ep)\dv v_\ep$ with $\psi$ is at most
+\[
+ C_{\Phi,\psi}\|1-|v_\ep|^2\|_2(1+\|\nabla v_\ep\|_2)
+                 =O(\ep\leps).
+\]
+The bounded smooth compositions converge strongly in $L^2$, so the
+weak convergence of the divergences gives \eqref{eq:chain}. Thus
+$u\in S$. Weak lower semicontinuity and Lemma~\ref{lem:lower}
+divided by $\ke$ give $\liminf F_\ep(v_\ep)\ge F_0(u)$, also ruling
+out a lower limit of $-\infty$.
+\end{proof}
+
+\section{Two entropy fluxes and their increments}\label{sec:flux}
+
+For $p=(x,y)\in\Sone$ use the following pair of cubic Jin--Kohn
+fluxes \cite{JK}, with their multipliers from \eqref{eq:mult},
+\begin{equation}\label{eq:flux}
+ \begin{aligned}
+ A(p)&=(2x^3/3-x,\ y-2y^3/3),&\alpha(p)&=x^2-y^2,\\
+ B(p)&=(-2y^3/3,\ -2x^3/3),&\beta(p)&=2xy .
+ \end{aligned}
+\end{equation}
+For $p,p'\in\Sone$ write $[A]=A(p')-A(p)$, and similarly for $B$.
+The determinant polynomial is due to Lorent and Peng
+\cite[Lemma 7, formula (65)]{LP}. In our notation, with
+$c=p\cdot p'$ and $r=|p-p'|$, it reads
+\begin{equation}\label{eq:Q}
+ Q(p,p'):=\det([A],[B])
+   =\frac49-\frac23 c+\frac29 c^3
+   =\frac{r^4}{6}\left(1-\frac{r^2}{6}\right)
+   \ge\frac{r^4}{18}.
+\end{equation}
+To check the normalization, rotating both arguments by an angle
+$\theta$ rotates each spatial vector by $\theta$ and mixes the two
+increments by a rotation through $2\theta$. This follows by integrating
+\eqref{eq:mult}, since $(\alpha,\beta)(e(\theta))=e(2\theta)$.
+For $p=e(-s)$, $p'=e(s)$ and $b=\sin s$, the increments become
+$(0,2b-4b^3/3)$ and $(-4b^3/3,0)$. Their determinant gives
+\eqref{eq:Q}.
+
+Ghiraldin and Lamy \cite{GL} used this determinant to control fourth
+powers of increments. We use the interaction identity of Tan, Wang
+and Wu \cite[Section 2.1]{TWW} in integrated form. Relative to their
+formulas (1.4) and (2.1) our pair is $(-2B_{\rm TWW},2A_{\rm TWW})$
+and $Q=4P_{\rm TWW}(r)$. Their Theorems A and B concern
+divergence-free fields and resolve jump concentration and directional
+cubic increments at scale $t^{-1}$. Here we need the finer scale
+$t^{-2}$ for a field whose divergence can be nonzero.
+
+Fix $l\in\Sone$ and $m=Rl$. For $t>0$ let
+\[
+ \Delta_t f(x)=f(x+tl)-f(x),\qquad
+ T_t f(x)=\int_0^t\bigl(f(x+sl)-f(x-sl)\bigr)\dd s .
+\]
+
+\begin{lemma}[Integrated interaction identity]\label{lem:interaction}
+Let $P,H\in L^2(\R^2;\R^2)$ be compactly supported, with
+$a=\dv P$ and $b=\dv H$ in $L^2$. Then
+\begin{equation}\label{eq:interaction}
+ \int_{\R^2}\det(\Delta_t P,\Delta_t H)\dd x
+ =\int_{\R^2}\bigl\{a\,T_t(H\cdot m)-b\,T_t(P\cdot m)\bigr\}\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give a direct proof of the integrated form of \cite[(2.3)]{TWW}.
+First take smooth fields in coordinates $(l,m)$, and write
+$I_t f=\int_0^t f(\cdot+sl)\dd s$. Substituting
+$\Delta_t P_1=I_t a-\partial_2 I_t P_2$ and the corresponding
+formula for $H$ into the left side $J$ of \eqref{eq:interaction}
+and integrating by parts in the second coordinate gives
+\[
+ J=\int\bigl\{I_t a\,\Delta_t H_2-I_t b\,\Delta_t P_2+
+     I_t P_2\,\Delta_t\partial_2 H_2-I_t H_2\,\Delta_t\partial_2 P_2\bigr\}\dd x .
+\]
+Replace $\partial_2 H_2$ by $b-\partial_1 H_1$ and
+$\partial_2 P_2$ by $a-\partial_1 P_1$. The terms containing
+$\partial_1$ integrate to $-J$, since $\partial_1 I_t=\Delta_t$.
+Thus
+\[
+ 2J=\int\bigl\{I_t a\,\Delta_t H_2-I_t b\,\Delta_t P_2+
+          I_t P_2\,\Delta_t b-I_t H_2\,\Delta_t a\bigr\}\dd x .
+\]
+Now $I_t^*\Delta_t=T_t$ and $T_t^*=-T_t$. This proves the identity
+for smooth fields. Mollification converges in $L^2$ for both fields
+and their divergences, which suffices for all products.
+\end{proof}
+
+\begin{corollary}\label{cor:compact}
+A sequence of unit fields $u_j$ for which $\dv A(u_j)$ and
+$\dv B(u_j)$ are locally bounded in $L^2$, uniformly in $j$, is
+precompact in $L^4_\loc$. The conclusion holds on any open set whose
+compact subsets eventually lie inside the domains of the fields, with
+the same local bounds.
+\end{corollary}
+
+\begin{proof}
+Choose $\chi$ smooth and compactly supported in the open set,
+equal to one near a given compact subset. Apply
+\eqref{eq:interaction} to $\chi A(u_j)$ and $\chi B(u_j)$ extended
+by zero. The right side is $O(t)$ since $\|T_t\|_{2\to2}\le2t$.
+The left side differs from
+$\int\chi^2 Q(u_j,u_j(\cdot+tl))\dd x$ by $O(t)$ because every error
+contains a difference of the cut-off. By \eqref{eq:Q} the fourth
+power of the translation norm on the compact subset is $O(t)$,
+uniformly in $l$. Apply the translation compactness criterion with
+another interior cut-off and exhaust the open set.
+\end{proof}
+
+\section{Boundary values from the entropy identities}\label{sec:trace}
+
+Fix $u\in S$. Under dilation about $x_j$ by $r_j\to0$, the new
+source is $g_j(y)=r_jg(x_j+r_jy)$. On any bounded set $K$,
+\begin{equation}\label{eq:dilate}
+ \int_{K\cap(\Omega-x_j)/r_j}|g_j|^2\dd y
+   =\int_{\Omega\cap(x_j+r_jK)}|g|^2\dd x\longrightarrow0
+\end{equation}
+by absolute continuity of the integral. Corollary~\ref{cor:compact}
+and a diagonal extraction give strong local $L^4$ convergence on the
+limiting open region to a unit field $v$ with $\dv\Phi(v)=0$ for
+every entropy. We call such a field a zero state. The subsequence
+works for all the entropies, since continuous compositions pass to
+the limit on the circle.
+
+\begin{lemma}\label{lem:half}
+A zero state on $\R^2$ is constant or has the form
+$\sigma q(\cdot-c)$, where $c\in\R^2$ and $\sigma\in\{-1,1\}$.
+A zero state on a half-plane $P$ with
+\begin{equation}\label{eq:halftrace}
+  \int_P v\cdot\nabla\psi\dd x=0
+       \qquad(\psi\in C_c^\infty(\R^2))
+\end{equation}
+is a constant unit tangent to its boundary.
+\end{lemma}
+
+\begin{proof}
+We first verify the hypotheses of the whole-plane classification of
+Jabin, Otto and Perthame \cite[Theorem 1.1]{JOP}. For smooth $f$ on
+$\Sone$, consider the semicircle entropy of \cite[Lemma 2.1]{BGLS},
+\[
+    \Phi_f(p)=\int_{\Sone} f(\xi)\xi\,\one_{\{p\cdot\xi>0\}}
+                              \dd\mathcal H^1(\xi).
+\]
+Differentiating the endpoints gives multiplier $f(Rp)+f(-Rp)$.
+Testing $\dv\Phi_f(v)=0$ and using a countable dense set of spatial
+tests gives
+\begin{equation}\label{eq:kinetic}
+     \xi\cdot\nabla\one_{\{v\cdot\xi>0\}}=0
+\end{equation}
+for almost every $\xi$. For any fixed $\xi_0$ take good directions
+converging to it from the two angular sides. Since $v$ is unit, both
+one-sided limits exist pointwise a.e. and solve transport along
+$\xi_0$ by dominated convergence. In straight coordinates each is
+constant on almost every parallel line segment, by Fubini. Their
+product has the same property. It is the strict indicator at $\xi_0$,
+including where $v\cdot\xi_0=0$, since there one of the limits
+vanishes. Thus \eqref{eq:kinetic} holds in every direction, as
+required in \cite[(1.10)]{JOP}. This gives the first assertion.
+
+For the second, use coordinates $(s,y)$ in which $P=\{y>0\}$.
+For almost every $\xi$ with $\xi_2\ne0$, transport gives
+\[
+ \one_{\{v(s,y)\cdot\xi>0\}}=f_\xi(s-y\xi_1/\xi_2)\quad\text{a.e.}
+\]
+A jointly measurable choice of profile is obtained by averaging
+the indicator along the line at fixed intercept over $1<y<2$.
+For each such direction, translation continuity gives convergence
+to $f_\xi$ in $L^1$ on bounded intervals as $y\downarrow0$.
+Using the reconstruction
+\[
+    v=\frac12\int_{\Sone}\xi\,\one_{\{v\cdot\xi>0\}}
+                        \dd\mathcal H^1(\xi)
+\]
+and dominated convergence in $\xi$ gives a strong local $L^1$ trace
+$v_0$ through a common full-measure set of heights. Indeed, the
+translation error on an interval is bounded by twice its length
+even for directions nearly parallel to the boundary. The trace
+has unit length. Test \eqref{eq:halftrace} with
+$\phi(s)\eta(y/h)$, where $\phi,\eta$ are smooth with compact support
+and $\eta(0)=1$. The tangential term is $O(h)$ and the normal term
+tends to $-\int\phi(s)(v_0)_2(s)\dd s$. Hence $v_0$ is tangent.
+
+Let $J$ be reflection in the line $y=0$ and extend by $Jv(Jx)$ on
+the other side. Since $p\mapsto J\Phi(Jp)$ is an entropy, the
+reflected field is a zero state on the lower half-plane. The two
+traces agree because $Jv_0=v_0$. In integration by parts with a
+cut-off in a strip of width $h$, the two limiting fluxes therefore
+cancel for every entropy. The extension is a whole-plane zero state.
+No translated circular vortex has zero normal component almost
+everywhere on a line. Only the two constant tangents remain.
+\end{proof}
+
+\begin{proposition}[Signed boundary trace]\label{prop:boundary}
+On each component $\Gamma$ of $\partial\Omega$ there is a sign
+$\sigma_\Gamma$ such that
+\begin{equation}\label{eq:trace}
+ \lim_{r\downarrow0}\sup_{x\in\Gamma}\frac1{r^2}
+   \int_{\Omega\cap B_r(x)}|u(y)-\sigma_\Gamma\tau(x)|^2\dd y=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $x_j\in\Gamma$ converging to $x_0$ and $r_j\downarrow0$.
+In boundary graphs the rescaled domains converge locally to
+$P=\{y:y\cdot\nu(x_0)<0\}$. The compactness argument following
+\eqref{eq:dilate} gives a zero state on $P$. After extension by
+zero across the moving boundaries, convergence holds in $L^1_\loc$
+on the plane. Indeed, away from the limiting line the assertion
+follows from interior convergence and convergence of the domains.
+A strip along the line has arbitrarily small area on compact sets
+and the fields are bounded. Scaling \eqref{eq:weak} and using
+\eqref{eq:dilate} gives \eqref{eq:halftrace}. By
+Lemma~\ref{lem:half} the limit is $\pm\tau(x_0)$.
+
+To fix the sign we use the connectedness argument of
+\cite[Proposition 4.4]{BM}. The average of $u(y)\cdot\tau(x)$ over
+$\Omega\cap B_r(x)$ is continuous in $(x,r)$ for $r>0$. The
+subsequence argument shows that its absolute value tends uniformly
+to one as $r\downarrow0$. It therefore has one sign on the connected
+set $\Gamma\times(0,r_0)$ for some $r_0>0$. Now use
+$|u-\sigma_\Gamma\tau|^2=2(1-\sigma_\Gamma u\cdot\tau)$.
+\end{proof}
+
+Let $s$ denote signed distance to $\partial\Omega$, positive outside,
+and $\Pi$ nearest-point projection in its tubular neighborhood. Write
+$\Omega_b=\{x:\dist(x,\Omega)<b\}$ and choose $b>0$ small enough
+that the collars of width $4b$ are regular and disjoint. On
+$\Omega_{4b}$ set $U=u$ inside $\Omega$ and extend in the exterior by
+\[
+             U(x)=\sigma_\Gamma\tau(\Pi x)
+                 =\sigma_\Gamma R\nabla s(x)
+            \quad\text{if }\Pi x\in\Gamma .
+\]
+The extension is $C^{1,1}$ on the exterior side, with zero divergence
+there. In all of $\Omega_{4b}$ we have
+\begin{equation}\label{eq:extension}
+ |U|=1,\qquad G:=\dv U=\one_\Omega g\in L^2,\qquad
+          \dv\Phi(U)=\alpha_\Phi(U)G .
+\end{equation}
+Indeed, covering $\Gamma$ by $O(1/r)$ balls of radius $2r$ and using
+\eqref{eq:trace} gives
+\[
+ \int_{\{-r<s<0,\ \Pi x\in\Gamma\}}
+      |u(x)-\sigma_\Gamma\tau(\Pi x)|\dd x=o(r).
+\]
+Replacing a frozen tangent by $\tau(\Pi x)$ costs $O(r)$ pointwise
+on each ball. The same strip estimate holds for every smooth
+composition. Subtract the smooth exterior composition continued
+along normals on both sides. In the distributional gluing argument
+the derivative of a strip cut-off is $O(1/r)$ and multiplies a
+difference of $L^1$ norm $o(r)$. This proves \eqref{eq:extension}.
+In particular all rescalings of $U$ about centers in
+$\overline{\Omega_b}$ have subsequences converging locally to
+whole-plane zero states. At a fixed point of $\partial\Omega$ the
+limit is constant by \eqref{eq:trace}.
+
+\section{The critical increment and boundary winding}\label{sec:mass}
+
+Put $D=\Omega_b$. For $0<t<b/4$ and $l\in\Sone$ define
+\[
+     M(t,l)=\int_D Q(U(x),U(x+tl))\dd x .
+\]
+The smooth exterior collar lets us isolate the contribution from the
+source on $D$ and evaluate all remaining terms by Stokes' formula.
+
+\begin{proposition}\label{prop:mass}
+Uniformly in $l$, $0\le M(t,l)\le Ct^2$. For $m=Rl$ one has
+\begin{equation}\label{eq:mass}
+ \lim_{t\downarrow0}\frac{M(t,l)}{t^2}
+   =\int_{\partial D}(A(U)\cdot m)\dd (B(U)\cdot m)
+   =\frac{\pi}{3}d .
+\end{equation}
+The boundary differential is taken along the oriented components
+of $\partial D$.
+\end{proposition}
+
+\begin{proof}
+Take $\chi\in C_c^\infty(\Omega_{3b})$ equal to one on
+$\overline{\Omega_{2b}}$. Apply \eqref{eq:interaction} to
+$P=\chi A(U)$ and $H=\chi B(U)$ extended by zero. Over $D$ the
+left side is $M(t,l)$. By \eqref{eq:extension} the part of the right
+side over $D$ equals $I_t(G)$, where
+\begin{align}
+ \mathbf K(p,p')&=\alpha(p)[B]-\beta(p)[A],\qquad
+ K(p,p')=\mathbf K(p,p')\cdot m,\nonumber\\
+ I_t(f)&=\int_D f(x)\int_0^t
+   \bigl\{K(U(x),U(x+sl))-K(U(x),U(x-sl))\bigr\}\dd s\dd x .
+ \label{eq:source}
+\end{align}
+The same multipliers occur at the base point of both increments.
+This gives two successive cancellations,
+\begin{equation}\label{eq:kernel}
+   |K(p,p')|\le |p-p'|^2,\qquad
+   |K(p,p')-K(p',p)|\le\tfrac13|p-p'|^3 .
+\end{equation}
+In fact, with $r=|p-p'|$ and $z=r^2/4$,
+\begin{equation}\label{eq:kernelpoly}
+ \begin{aligned}
+ |\mathbf K(p,p')|^2&=r^4\left(1-\frac{4z(5-3z)}9\right),\\
+ |\mathbf K(p,p')-\mathbf K(p',p)|^2&=\frac{r^6}{9}(1-2z)^2 .
+ \end{aligned}
+\end{equation}
+To see this, the double-angle rotations of the multipliers and
+the flux pair cancel in $\mathbf K$, leaving just the spatial
+rotation. Use $p=(a,-b)$ and $p'=(a,b)$, with $a^2+b^2=1$.
+Then $z=b^2$ and
+\[
+ \mathbf K(p,p')=
+ \left(-\frac43 b^3(1-2b^2),\
+       4ab^2(1-2b^2/3)\right).
+\]
+Interchanging $p$ and $p'$ reverses only the first component. Squaring
+gives \eqref{eq:kernelpoly}. The gain of one power on interchange
+will be used only after obtaining a uniform estimate at scale $t^2$.
+
+\step{A bound at the critical scale}
+Outside $D$, all translated fields in \eqref{eq:interaction}
+are $C^1$ with bounded derivatives on a fixed compact set or vanish.
+The integrated contributions on both sides are $O(t^2)$, using
+the centered difference in $T_t$. Put
+\[
+       X(t)=\sup_{0<s\le t,\ |l|=1}M(s,l).
+\]
+This unscaled supremum is finite. By \eqref{eq:Q} and
+\eqref{eq:kernel} the $L^2(D)$ norm of either kernel at step $s\le t$
+is at most $C\sqrt{X(t)}$. Cauchy--Schwarz in \eqref{eq:source} gives
+\[
+      X(t)\le Ct^2+Ct\|G\|_{L^2(D)}\sqrt{X(t)} .
+\]
+Solving the quadratic inequality yields $X(t)\le Ct^2$. Thus, for
+either sign of the translation, H\"older's inequality gives
+\begin{equation}\label{eq:moments}
+ \int_D|\Delta_s U|^4\dd x\le Cs^2,\quad
+ \int_D|\Delta_s U|^3\dd x\le Cs^{3/2},\quad
+ \int_D|\Delta_s U|^2\dd x\le Cs .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:uniformI}
+            |I_t(f)|\le Ct^2\|f\|_{L^2(D)}
+            \qquad(f\in L^2(D)).
+\end{equation}
+
+\step{Cancellation of the source}
+For fixed $f\in C_c^1(D)$ take $t$ smaller than the distance of
+its support to $\partial D$. Extend $f$ by zero. In the backward
+term of \eqref{eq:source} translate the integration variable so that
+the two endpoints become $p=U(x)$ and $p'=U(x+sl)$. At each step
+$s$ the combined integrand is
+\[
+   f(x)\bigl(K(p,p')-K(p',p)\bigr)
+           +\bigl(f(x)-f(x+sl)\bigr)K(p',p).
+\]
+Both endpoints are in $D$ wherever a coefficient is nonzero.
+By \eqref{eq:kernel} and \eqref{eq:moments} the integral of its
+absolute value is at most $C_f(s^{3/2}+s^2)$.
+Hence $|I_t(f)|\le C_f(t^{5/2}+t^3)$. By \eqref{eq:uniformI},
+\[
+  \limsup_{t\downarrow0}t^{-2}|I_t(G)|\le C\|G-f\|_{L^2(D)} .
+\]
+Approximating the scalar function $G$ in $L^2(D)$ proves
+$I_t(G)=o(t^2)$. No derivative of the source is needed.
+
+\step{Evaluation of the exterior integral}
+Use the coordinates $(l,m)$ and set $E=\R^2\setminus\overline D$.
+On the exterior fields $\Delta_t/t$ and $T_t/t^2$ both converge to
+$\partial_1$, with uniform bounds and fixed compact support.
+Divide \eqref{eq:interaction} by $t^2$ and move the exterior part
+of the left side to the right. Dominated convergence gives
+\begin{align*}
+ \lim_{t\downarrow0}\frac{M(t,l)}{t^2}
+ &=\int_E\bigl\{(\dv P)\partial_1 H_2-(\dv H)\partial_1 P_2
+                -\det(\partial_1P,\partial_1H)\bigr\}\dd x\\
+ &=-\int_E\det(\nabla P_2,\nabla H_2)\dd x
+    =\int_{\partial D}P_2\dd H_2 .
+\end{align*}
+The last sign uses the orientation of the exterior. On the circle,
+\begin{align*}
+ A(e(\theta))&=\tfrac12(-\cos\theta,\sin\theta)
+                       +\tfrac16(\cos3\theta,\sin3\theta),\\
+ B(e(\theta))&=\tfrac12(-\sin\theta,-\cos\theta)
+                       +\tfrac16(\sin3\theta,-\cos3\theta).
+\end{align*}
+Orthogonality gives
+$\int_{\Sone}A_i\dd B_j=\pi(1/4+3/36)\delta_{ij}=(\pi/3)\delta_{ij}$.
+The turning theorem gives degree $+1$ on the outer parallel curve
+and $-1$ on each inner parallel curve with the domain orientation.
+Each sign $\sigma_\Gamma$ preserves degree. Summing with $|m|=1$
+gives~\eqref{eq:mass}.
+\end{proof}
+
+\begin{corollary}[Mass of one vortex]\label{cor:vortex}
+For every $z\in\R^2$ and either sign $\sigma$,
+\begin{equation}\label{eq:vortex}
+    \int_{\R^2} Q(\sigma q(y),\sigma q(y+z))\dd y
+                          =\frac{\pi}{3}|z|^2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+On a disk centered at zero, $q$ is tangent and its divergence and
+all entropy divergences vanish off the origin. A bounded flux across
+a circle of radius $r$ contributes $O(r)$, so the identities hold
+across zero. Its normal extension is again $q$. For $|z|=1$,
+use $x=ty$ in Proposition~\ref{prop:mass} on this disk. Homogeneity
+gives the integral over expanding centered disks and
+\eqref{eq:Q} permits monotone convergence. Scaling gives the result
+for arbitrary $z$. A simultaneous sign change preserves $Q$.
+\end{proof}
+
+\paragraph{A direct computation of the vortex mass.}
+For $z=1$ in complex coordinates, set $(y+1)/y=re^{i\theta}$.
+The two vortex values differ in angle by $\theta$, and the area
+element becomes $r\dd r\dd\theta/|1-re^{i\theta}|^4$.
+By \eqref{eq:Q} the numerator is
+$4/9-\tfrac12\cos\theta+\tfrac1{18}\cos3\theta$. Inversion $r\mapsto1/r$
+reduces the integral to twice its part on $0<r<1$. There, multiplying
+the series for $(1-re^{\pm i\theta})^{-2}$ gives, for integers $n\ge0$,
+\[
+ \frac1{2\pi}\int_0^{2\pi}\frac{\cos(n\theta)}{|1-re^{i\theta}|^4}
+       \dd\theta
+   =\sum_{j\ge0}(j+1)(j+n+1)r^{2j+n}
+   =\frac{r^n[(n+1)+(1-n)r^2]}{(1-r^2)^3}.
+\]
+Combining the modes $0,1,3$ before integration cancels the factor
+$(1-r)^3$ in the denominator. The mass is therefore
+\[
+ \frac{4\pi}{9}\int_0^1\frac{r(r^2+3r+4)}{(1+r)^3}\dd r
+ =\frac{4\pi}{9}\bigl[u-u^{-1}+u^{-2}\bigr]_1^2
+ =\frac{\pi}{3}.
+\]
+
+\section{Locating a vortex by the zeros of a convolution}\label{sec:center}
+
+To insert the core we locate the vortex center with error $o(t)$.
+Choose a nonnegative smooth radial kernel $\rho$
+supported on $\overline B_1$, positive on $B_1$ and of integral one.
+For small $t$ define, near $\overline D$,
+\[
+ \rho_t(x)=t^{-2}\rho(x/t),\qquad V_t=\rho_t*U,\qquad
+ H_*=\rho*q=R\nabla(\rho*|\cdot|).
+\]
+The distributional Hessian of $|y|$ is
+$(I-\widehat y\otimes\widehat y)/|y|$, where $\widehat y=y/|y|$.
+It is locally integrable and the boundary term on a small circle is
+$O(r)$, so there is no atom. For each nonzero vector its quadratic
+form is positive except on a line. Averaging against $\rho$ therefore
+makes the Hessian positive definite everywhere. By radial symmetry
+and strict convexity,
+\begin{equation}\label{eq:model}
+ H_*(0)=0,\qquad DH_*(0)=cR\ (c>0),\qquad
+ \frac{H_*(y)}{|H_*(y)|}=q(y)\quad(y\ne0).
+\end{equation}
+
+\begin{proposition}\label{prop:center}
+For every sufficiently small $t$, the mollification $V_t$ has exactly
+$d$ zeros in $\overline D$, all interior and simple with positive
+Jacobian determinant. If $d=0$, its modulus is uniformly bounded
+away from zero there. If $d=1$, its unique zero $a_t$ satisfies
+$|a_t-a|=o(t)$ for a point $a\in\Omega$. There is a fixed sign
+$\sigma$ such that
+\begin{equation}\label{eq:profile}
+ \begin{aligned}
+   U(a+t\,\cdot)&\longrightarrow\sigma q
+                   &&\text{in }L^1_\loc(\R^2),\\
+   V_t(a+t\,\cdot)&\longrightarrow\sigma H_*
+                   &&\text{in }C^k_\loc(\R^2)\quad(k\ge0).
+ \end{aligned}
+\end{equation}
+In this case, for each $s>0$ there is $c_s>0$ such that for all sufficiently
+small $t$,
+\begin{equation}\label{eq:positive}
+       \inf_{\overline D\setminus B_{st}(a)}|V_t|\ge c_s .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\step{Small values and degree}
+Consider $t_j\downarrow0$, $x_j\in\overline D$ with
+$|V_{t_j}(x_j)|\to0$. By \eqref{eq:extension} and
+Lemma~\ref{lem:half} a subsequence of $U(x_j+t_j\,\cdot)$ converges
+in $L^1_\loc$ to a constant or a translated signed vortex. Convolution
+at unit scale gives local convergence of $V_{t_j}(x_j+t_j\,\cdot)$
+with every derivative. Its value at zero excludes a unit constant.
+By \eqref{eq:model} the vortex must be centered at zero. Thus the
+two limits are $\pm q$ and $\pm H_*$ with the same sign.
+
+In particular all actual zeros have positive Jacobian determinant
+for small $t$. Otherwise, at a sequence of exceptional zeros a
+subsequence of $tDV_t$ would converge to $cR$ or $-cR$, both of
+positive determinant. Since $V_t\to U$ uniformly in a collar of
+$\partial D$, there are no zeros there and the boundary degree
+at zero is $d$. For each such $t$ the zero set is compact and
+discrete, hence finite. The Brouwer degree counts each zero with
+weight one. Moreover, a sequence of small values as above forces
+an actual zero in $B_{\eta t_j}(x_j)$ for every fixed $\eta>0$ and
+large $j$ along the subsequence. Indeed, the rescaled map has
+degree one on the circle of radius $\eta$ by \eqref{eq:model}.
+The balls lie in $D$ by the uniform collar convergence. This proves
+the uniform lower bound when $d=0$.
+
+\step{Drift of the unique zero}
+Suppose $d=1$. Simplicity and uniqueness give a $C^1$ curve
+$t\mapsto a_t$ for $0<t<t_0$. At these zeros the preceding argument
+shows that
+\begin{equation}\label{eq:drift}
+ \dist\bigl(tDV_t(a_t),\{cR,-cR\}\bigr)\to0,\qquad
+                t(\partial_t V_t)(a_t)\to0 .
+\end{equation}
+For the second assertion take the partial derivative at fixed
+spatial point. The rescaled kernel of $t\partial_t\rho_t$ is
+$-2\rho(z)-z\cdot\nabla\rho(z)$, an even function. Its integral
+against either centered limiting vortex vanishes by oddness.
+Differentiating $V_t(a_t)=0$ yields
+\[
+     a_t'=-[tDV_t(a_t)]^{-1}\,t(\partial_t V_t)(a_t)=o(1).
+\]
+Hence $a_t$ has a limit $a\in\overline D$ and
+$|a_t-a|\le t\sup_{0<r<t}|a_r'|=o(t)$. At a point of the exterior
+or of $\partial\Omega$ every fixed-center blow-up is constant by
+smoothness or \eqref{eq:trace}. This would give $|V_t(a_t)|\to1$
+since $(a_t-a)/t\to0$. Consequently $a\in\Omega$.
+
+Continuity in \eqref{eq:drift} fixes the sign for small $t$,
+because the two limiting matrices have disjoint neighborhoods.
+All subsequential profiles at $a_t$ now coincide. Translating by
+$(a-a_t)/t=o(1)$ and using local translation continuity of the limit
+gives \eqref{eq:profile}. Finally, failure of \eqref{eq:positive}
+would produce a small value at distance at least $st$ from $a$
+and hence an actual zero within $st/2$ of that value's location.
+This contradicts $|a_t-a|=o(t)$.
+\end{proof}
+
+The argument also gives vanishing mean oscillation on compact
+subsets of $\overline D$ away from $a$, and on all of $\overline D$
+when $d=0$. In fact, a translated vortex in any limiting rescaling
+there would force a zero of the corresponding mollification near
+the translated center. Near $\partial D$ the field is smooth.
+Thus every such blow-up is constant. A sequence of shrinking balls
+with mean oscillation bounded below would contradict local strong
+convergence to a constant.
+
+\section{Concentration and normalization}\label{sec:norm}
+
+From now on a ball about $a$ is understood to be empty if $d=0$.
+For $|z|\le1$ define a positive measure on $\overline D$ by
+\[
+       \mu_{t,z}=\frac1{t^2}Q(U(x),U(x+tz))\,\one_D(x)\dd x .
+\]
+The integral outside a ball shrinking with $t$ is the relevant
+quantity for normalization. Weak convergence on fixed tests by
+itself does not control this integral.
+
+\begin{lemma}\label{lem:tail}
+For each $z$, the measures $\mu_{t,z}$ tend weakly to
+$(\pi/3)|z|^2\delta_a$ when $d=1$ and to zero when $d=0$. For
+every $L\ge2$,
+\begin{equation}\label{eq:tail}
+ \limsup_{t\downarrow0}\frac1{t^2}
+   \int_{D\setminus B_{Lt}(a)}\avint_{B_1}
+         |U(x-tz)-U(x)|^4\dd z\dd x
+                 \le \frac{Cd}{L^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:mass} with displacement $t|z|$ the mass
+is bounded by $C|z|^2$ and tends to $d\pi|z|^2/3$. The case $z=0$
+is immediate. For $d=1$, changing variables and using
+\eqref{eq:profile} on $B_{L+1}$ gives for fixed $L$
+\[
+ \lim_{t\downarrow0}\mu_{t,z}(B_{Lt}(a))
+        =\int_{B_L}Q(q(y),q(y+z))\dd y .
+\]
+Subtract this from the total and use Corollary~\ref{cor:vortex}.
+The limiting exterior mass is the integral over $\R^2\setminus B_L$,
+bounded by $C|z|^4/L^2$, since for $|y|\ge L$ the difference of
+vortices is at most $C|z|/|y|$. This proves the weak convergence
+by first fixing $L$ and then increasing it. To obtain
+\eqref{eq:tail}, bound the fourth power by $18Q$ before taking
+limits. Use $z\mapsto-z$ and dominated convergence in $z$ on the
+exterior masses, with dominator $C|z|^2$. For $d=0$ the total mass
+already tends to zero.
+\end{proof}
+
+Let $\proj(z)=z/|z|$ for $z\ne0$, and put
+$D_t=D\setminus B_{2t}(a)$ and $w_t=\proj(V_t)$ on $D_t$.
+Proposition~\ref{prop:center} gives a uniform positive lower bound
+on $|V_t|$ there.
+
+\begin{proposition}\label{prop:normalize}
+The normalized fields satisfy
+\begin{equation}\label{eq:norm}
+       \int_{D_t}|\nabla w_t|^2\dd x\le C/t,\qquad
+       \|\dv w_t-G\|_{L^2(D_t)}\longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Subtract $U(x)$ under the integral for $\nabla V_t(x)$. The
+rescaled kernel derivative is bounded and has zero integral.
+Jensen's inequality and \eqref{eq:moments} yield
+\[
+ \int_{D_t}|\nabla w_t|^2\dd x
+ \le C\int_D|\nabla V_t|^2\dd x
+ \le\frac C{t^2}\int_D\avint_{B_1}|U(x-tz)-U(x)|^2\dd z\dd x
+ \le\frac Ct .
+\]
+For the divergence, the crucial extra power comes from differentiating
+the variance of a unit field, as in \cite[Section 4]{BGLS}. Indeed,
+\[
+ \nabla(1-|V_t(x)|^2)=
+      \int\nabla\rho_t(x-y)|U(y)-V_t(x)|^2\dd y .
+\]
+The terms from differentiating the mean in the variance cancel.
+Since $\dv V_t=\rho_t*G$ by \eqref{eq:extension}, we obtain on $D_t$
+\begin{align}
+ \left|\dv w_t-\frac{\rho_t*G}{|V_t|}\right|^2
+ &=\left|\frac{V_t\cdot\nabla(1-|V_t|^2)}{2|V_t|^3}\right|^2
+ \nonumber\\
+ &\le\frac C{t^2}\avint_{B_1}|U(x-tz)-U(x)|^4\dd z .
+ \label{eq:commutator}
+\end{align}
+For the last inequality insert $U(x)$ in the difference inside the
+variance formula, bound $|V_t-U(x)|^2$ by the weighted mean of the
+squared increments and apply Jensen's inequality once more.
+
+On $D_t$ the term $(\rho_t*G-G)/|V_t|$ tends to zero in $L^2$ by
+the approximate identity property. The term $G(|V_t|^{-1}-1)$,
+extended by zero to $D\setminus D_t$, tends to zero in $L^2$ by
+a.e.\ convergence and domination by $C|G|$. If $d=0$,
+\eqref{eq:tail} and \eqref{eq:commutator} now prove \eqref{eq:norm}.
+For $d=1$ and $L>2$ fixed, they give
+\[
+ \limsup_{t\downarrow0}\int_{D\setminus B_{Lt}(a)}
+             |\dv w_t-G|^2\dd x\le C/L^2 .
+\]
+On $2\le|y|\le L$, \eqref{eq:model} and \eqref{eq:profile} give
+$w_t(a+t\,\cdot)\to\sigma q$ in $C^1$. The squared $L^2$ norm of the
+divergence is invariant under this rescaling in two dimensions.
+Since $\dv q=0$ on the fixed annulus, the integral of $|\dv w_t|^2$
+over $B_{Lt}(a)\setminus B_{2t}(a)$ tends to zero. Also
+$\int_{B_{Lt}(a)}|G|^2\dd x\to0$ for fixed $L$. Sending $L$ to
+infinity last proves \eqref{eq:norm}.
+\end{proof}
+
+\section{Exact tangency and the recovery family}\label{sec:recovery}
+
+The estimates so far control normalization in the interior. Two
+changes are needed before filling the core. We match the circular
+profile on a small annulus, and we match the exterior extension
+where the smoothing balls are entirely outside $\Omega$. The second
+choice keeps a derivative of the boundary cut-off from multiplying
+a trace error of unknown size.
+
+\subsection{Matching the two profiles}
+
+Suppose first that $d=1$. Write $r=|x-a|$. Use $\sigma q(x-a)$ for
+$0<r\le 2t$. On $2t<r<3t$ replace $w_t$ by
+\begin{equation}\label{eq:join}
+ \proj\bigl((1-\eta(r/t))\sigma q(x-a)+\eta(r/t)w_t(x)\bigr),
+\end{equation}
+where $\eta$ is smooth, $0\le\eta\le1$, zero near and below $2$,
+and one near and above $3$. By \eqref{eq:profile} the vector being
+normalized has length at least $1/2$ for small $t$. On the rescaled
+annulus the expression converges in $C^1$ to $\sigma q$. The
+Dirichlet energy of this transition is $O(1)$ and its integrated
+squared divergence is $o(1)$. On $0<r<2t$ the divergence is zero,
+also distributionally across $a$ because the normal flux vanishes
+on each centered circle. If $d=0$, keep $w_t$ throughout $D$ at
+this step.
+
+In the exterior strip $3t/2<s(x)<5t/2$ replace $w_t$ by
+\[
+        \proj\bigl((1-\zeta(s/t))w_t+\zeta(s/t)U\bigr)
+\]
+with a smooth transition $\zeta$ from zero to one, constant near
+both endpoints and valued in $[0,1]$. Use $U$ for $s\ge5t/2$.
+Every convolution ball in the transition is exterior, where $U$
+has bounded first derivatives. Thus $|w_t-U|\le Ct$ and
+$|\nabla w_t|\le C$ there. The derivative of the cut-off is
+$O(t^{-1})$, so the transition has bounded gradient and contributes
+$O(t)$ to both the squared gradient and squared divergence integrals.
+Beyond it the divergence agrees with $G$.
+
+Call the resulting field $Z_t$. It is unit a.e., and the only
+possible singularity is the prescribed vortex at $a$. By
+\eqref{eq:norm}, the two transitions and dominated convergence,
+\begin{equation}\label{eq:Z}
+ \begin{aligned}
+ \|Z_t-U\|_{L^4(D)}+\|\dv Z_t-G\|_{L^2(D)}&\longrightarrow0,\\
+              \int_{D_t}|\nabla Z_t|^2\dd x&\le C/t .
+ \end{aligned}
+\end{equation}
+
+\subsection{Moving the boundary}
+
+Choose a smooth cut-off $\lambda$ with $0\le\lambda\le1$, equal
+to one near zero and supported in a fixed short interval about
+zero. Take its collar $C_0$ so narrow that it misses a fixed
+neighborhood of $a$ if $d=1$. In this collar put
+\[
+        \Psi_t(x)=x+3t\lambda(s(x))\nu(\Pi x)
+\]
+and use the identity elsewhere. In tubular coordinates the normal
+coordinate changes from $s$ to $s+3t\lambda(s)$, strictly increasingly
+for small $t$. This maps $\Omega$ diffeomorphically onto
+$\Omega_{3t}\subset D$, including at an inner boundary where the
+exterior normal points into the hole. We have
+$\|D\Psi_t-I\|_\infty\le Ct$ and uniformly bounded inverse Jacobians.
+
+Set $Y_t=Z_t\circ\Psi_t$ on $\Omega$. For $x\in\Gamma$,
+$\Psi_t(x)$ has the same footpoint $x$ and signed distance $3t$.
+Thus $Y_t=\sigma_\Gamma\tau$ on $\Gamma$ exactly. Taking the trace
+of $DZ_t(\Psi_t)(D\Psi_t-I)$ in the collar gives
+\begin{equation}\label{eq:move}
+ \|\dv Y_t-(\dv Z_t)\circ\Psi_t\|_{L^2(\Omega)}
+ \le Ct\|\nabla Z_t\|_{L^2(\Psi_t(C_0\cap\Omega))}
+ \le C\sqrt t .
+\end{equation}
+Only the gradient on the image of the collar enters. In particular,
+the possible singularity at $a$ is untouched.
+
+For fixed $f\in L^p(D)$, $1\le p<\infty$, the bound on the inverse
+Jacobian and approximation by continuous functions imply
+$f\circ\Psi_t\to f|_\Omega$ in $L^p(\Omega)$. Apply this to $U$ and
+$G$, and use the same Jacobian bound on the two differences in
+\eqref{eq:Z}. Together with \eqref{eq:move} this proves
+\begin{equation}\label{eq:Y}
+ \begin{aligned}
+   Y_t\to u \text{ in }L^4,\qquad
+        \dv Y_t&\to g \text{ in }L^2,\\
+   \int_{\Omega\setminus B_{2t}(a)}|\nabla Y_t|^2\dd x&\le C/t .
+ \end{aligned}
+\end{equation}
+
+\subsection{Filling the core and choosing the scale}
+
+\begin{proof}[Proof of the upper inequality in Theorem~\ref{thm:main}]
+For $0<\ep<t$ take $v_{t,\ep}=Y_t$ if $d=0$. If $d=1$, keep $Y_t$
+outside $B_{2t}(a)$ and put
+\begin{equation}\label{eq:core}
+ v_{t,\ep}(x)=\sigma\min\{r/\ep,1\}\,q(x-a)\quad(0<r<2t),
+ \qquad v_{t,\ep}(a)=0 .
+\end{equation}
+The traces match, and the map is linear on $B_\ep(a)$, so
+$v_{t,\ep}\in H^1(\Omega;\R^2)$. A radial multiple of the circular
+vortex has zero divergence. The change leaves $\dv Y_t$ unaltered
+and costs $O(\sqrt\ep)$ in the $L^4$ norm.
+
+Inside $B_\ep(a)$ one has $|\nabla v_{t,\ep}|^2=2/\ep^2$.
+The Dirichlet and potential contributions there are respectively
+$\pi$ and $(\pi/2)\int_0^1(1-s^2)^2s\dd s=\pi/12$.
+On $\ep<r<2t$ the energy density is $1/(2r^2)$. Thus for $d=1$,
+\begin{equation}\label{eq:coreenergy}
+ \GL_\ep(v_{t,\ep};B_{2t}(a))
+           =\pi\log(2t/\ep)+\frac{13\pi}{12}.
+\end{equation}
+For either topology the exterior has zero potential and
+\eqref{eq:Y} gives
+\[
+  0\le E_{\rm out}(t,\ep)
+       :=\GL_\ep(v_{t,\ep};\Omega\setminus B_{2t}(a))\le C/t .
+\]
+For every sufficiently small $\ep$ choose
+\begin{equation}\label{eq:scale}
+           t=\ke^{-1/2},\qquad v_\ep=v_{t,\ep}.
+\end{equation}
+Then $t\to0$ and $\ep/t=\ep\sqrt{\ke}\to0$ by \eqref{eq:k}.
+In particular \eqref{eq:Y} gives \eqref{eq:strong}. Adding the
+three contributions yields the full classical energy
+\begin{equation}\label{eq:expansion}
+ \begin{aligned}
+ \GL_\ep(v_\ep)
+ &=d\pi\leps+
+ d\left(\pi\log 2-\frac{\pi}{2}\log\ke+\frac{13\pi}{12}\right)
+       +E_{\rm out}(t,\ep),\\
+ &\hspace{10mm}0\le E_{\rm out}(t,\ep)\le C\sqrt{\ke}.
+ \end{aligned}
+\end{equation}
+In particular,
+\[
+ \GL_\ep(v_\ep)=(1-N)\pi\log(1/\ep)+O(1+\sqrt{\ke}).
+\]
+The bound $C\sqrt{\ke}$ applies to the exterior alone. The logarithmic
+term is already present in \eqref{eq:coreenergy}. Since
+$\log\ke=O(\sqrt{\ke})$, the absolute classical excess divided by
+$\ke$ tends to zero, even for arbitrarily slow divergence of $\ke$.
+At $\ke\asymp\leps$ it is $O(\leps^{-1/2})$. Neither monotonicity
+of $\ke$ nor a rate in \eqref{eq:profile} is used. The constant
+$13\pi/12$ is the cost of our particular linear core.
+
+This proves $F_\ep(v_\ep)\to F_0(u)$ for each $u\in S$. We may set
+$v_\ep=0$ outside the small-parameter interval. If $F_0(u)=+\infty$,
+the upper inequality is automatic in the ambient space. The proof
+of Theorem~\ref{thm:main} is complete.
+\end{proof}
+
+\section{Localization of the two energies}\label{sec:local}
+
+The determinant mass $\pi/3$ controls the error of normalization.
+The logarithmic energy of a vortex has coefficient $\pi$, while
+the limiting divergence energy is absolutely continuous. We record
+the distinction for the single family \eqref{eq:scale}.
+
+\begin{proposition}\label{prop:local}
+Let $\gamma_\ep$ be the classical energy measure of $v_\ep$ on
+$\overline\Omega$, so that $\gamma_\ep(E)=\GL_\ep(v_\ep;E\cap\Omega)$.
+Interpret $d\delta_a$ as the zero measure for $d=0$. Then
+\begin{equation}\label{eq:measures}
+ \frac{\gamma_\ep}{\leps}\ \rightharpoonup^*\ d\pi\delta_a,\qquad
+ \frac12|\dv v_\ep|^2\dd x\longrightarrow
+                 \frac12|g|^2\dd x\quad\text{in total variation}.
+\end{equation}
+More precisely, for every Lipschitz function $\varphi$ on
+$\overline\Omega$,
+\begin{equation}\label{eq:lip}
+ \left|\langle\gamma_\ep-d\pi\leps\delta_a,\varphi\rangle\right|
+ \le C\|\varphi\|_\infty(t^{-1}+1+|\log t|)
+                   +Ct\Lip(\varphi).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $b_\ep=\dv v_\ep-g$, so that $\|b_\ep\|_2\to0$. For every
+Borel set $E\subset\overline\Omega$ the construction gives
+\begin{align*}
+ \gamma_\ep(E)
+ &\le C/t+d\,13\pi/12+
+       \int_{E\cap\{\ep<|x-a|<2t\}}\frac{\dd x}{2|x-a|^2},\\
+ \frac12\int_{E\cap\Omega}|\dv v_\ep|^2\dd x
+ &\le\int_{E\cap\Omega}(|g|^2+|b_\ep|^2)\dd x .
+\end{align*}
+The annular term is omitted if $d=0$. The first two constants in
+the classical bound control total masses of positive restrictions,
+and so are counted just once on disjoint sets. On any ball of
+radius $r$ the annular term is at most
+$\pi\log_+(\min\{r,2t\}/\ep)+C$. Indeed, the radial decreasing
+majorant $\one_{\{|x-a|<2t\}}/(2\max\{|x-a|,\ep\}^2)$ has its
+largest integral on the ball centered at $a$.
+
+The first moment about $a$ of the annulus is $\pi(2t-\ep)$ and
+that of the core is $O(\ep)$. Replacing $\varphi$ by $\varphi(a)$
+there and bounding the exterior by its mass gives
+\eqref{eq:lip} using \eqref{eq:coreenergy}. Now
+$t^{-1}/\leps\to0$. The first limit in \eqref{eq:measures} follows
+by boundedness of the normalized masses and density of Lipschitz
+tests. The second follows from
+\[
+ \bigl\||\dv v_\ep|^2-|g|^2\bigr\|_1
+ \le\|b_\ep\|_2\bigl(\|\dv v_\ep\|_2+\|g\|_2\bigr).
+ \qedhere
+\]
+\end{proof}
+
+After division by $\ke$, \eqref{eq:lip} also gives convergence of
+the signed excess to zero in the dual of Lipschitz functions with
+norm $\|\varphi\|_\infty+\Lip(\varphi)$. For $d=1$ the density and
+the subtracted atom are mutually singular, so this last conclusion
+cannot in general be strengthened to total variation convergence.
+
+\paragraph{Scope of the computations.}
+The companion script tests \eqref{eq:Q} and \eqref{eq:kernelpoly}
+on a rational grid, evaluates the boundary moments from the displayed
+Fourier coefficients, and checks the linear core constant. It tests
+\eqref{eq:interaction} on individual periodic modes and approximates
+\eqref{eq:vortex} by polar quadrature. The proofs of the identities
+and the convergence arguments are analytic.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begingroup
+\begin{thebibliography}{11}
+\setlength{\itemsep}{.9em}
+
+\bibitem{ABvB}
+S.~Alama, L.~Bronsard and L.~van Brussel.
+\doi{10.1016/j.na.2023.113276}{On minimizers of the 2D Ginzburg--Landau
+energy with tangential anchoring}.
+\emph{Nonlinear Anal.} \textbf{232} (2023), article 113276.
+
+\bibitem{ABC}
+S.~Alama, L.~Bronsard and A.~Colinet.
+\doi{10.1016/j.jfa.2024.110621}{$\Gamma$-convergence of the
+Ginzburg--Landau functional with tangential boundary conditions}.
+\emph{J. Funct. Anal.} \textbf{287} (2024), no.~11, article 110621.
+
+\bibitem{BCSvB}
+L.~Bronsard, A.~Colinet, D.~Stantejsky and L.~van Brussel.
+A priori estimates and $\eta$-compactness for anisotropic
+Ginzburg--Landau minimizers with tangential anchoring.
+\arxiv{2511.04672} (2025).
+
+\bibitem{BGLS}
+L.~Bronsard, D.~Golovaty, X.~Lamy and P.~Sternberg.
+Compensation effects for anisotropic energies
+of two-dimensional unit vector fields.
+\emph{Trans. Amer. Math. Soc.} (2026), published online,
+\doi{10.1090/tran/9830}{doi:10.1090/tran/9830}.
+
+\bibitem{BM}
+L.~Bronsard, B.~Merlet, A.~Monteil, M.~Pegon and D.~Stantejsky.
+On a Ginzburg--Landau energy with heavily penalized divergence and
+tangential anchoring. \arxiv{2612.23262}, December 14, 2026.
+
+\bibitem{GL}
+F.~Ghiraldin and X.~Lamy.
+\doi{10.1002/cpa.21868}{Optimal Besov differentiability for entropy
+solutions of the eikonal equation}.
+\emph{Comm. Pure Appl. Math.} \textbf{73} (2020), no.~2, 317--349.
+
+\bibitem{JOP}
+P.-E.~Jabin, F.~Otto and B.~Perthame.
+\href{https://www.numdam.org/item/ASNSP_2002_5_1_1_187_0/}{Line-energy
+Ginzburg--Landau models: zero-energy states}.
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (5) \textbf{1} (2002),
+no.~1, 187--202.
+
+\bibitem{JK}
+W.~Jin and R.~V.~Kohn.
+\doi{10.1007/s003329910014}{Singular perturbation and the energy of folds}.
+\emph{J. Nonlinear Sci.} \textbf{10} (2000), no.~3, 355--390.
+
+\bibitem{LP}
+A.~Lorent and G.~Peng.
+\doi{10.1016/j.anihpc.2017.06.002}{Regularity of the Eikonal equation
+with two vanishing entropies}.
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{35} (2018), no.~2, 481--516.
+
+\bibitem{Pom}
+C.~Pommerenke.
+\doi{10.1007/978-3-662-02770-7}{\emph{Boundary Behaviour of Conformal Maps}}.
+Grundlehren der mathematischen Wissenschaften, vol.~299.
+Springer, Berlin, 1992.
+
+\bibitem{TWW}
+Z.~Tan, Y.~Wang and Y.~Wu.
+Concentration of entropy productions for the planar eikonal equation.
+\arxiv{2612.40268}, December 24, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
